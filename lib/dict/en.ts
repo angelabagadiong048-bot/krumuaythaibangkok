@@ -23,7 +23,7 @@ const en = {
     from: "from",
     comingSoon: "Coming soon",
     learnMore: "Learn more",
-    noFees: "No card or online payment fees",
+    noFees: "Pay online with no extra fees — the price you see is the price you pay",
     phuket: "Training in Phuket? Visit our sister gym",
     draftPrices: "Launch prices. Subject to change before opening.",
     enter: "Enter site",
