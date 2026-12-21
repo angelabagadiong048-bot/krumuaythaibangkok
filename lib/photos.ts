@@ -14,6 +14,11 @@ export const photoSlots = {
   kru: { from: "kru-maew-portrait.jpg" },
   knee: { from: "train-spar-knee.jpg" },
   rope: { from: "train-skip-ring.jpg" },
+  dorm: { from: "AI concept render — replace with real photo after construction" },
+  twin: { from: "AI concept render" },
+  private: { from: "AI concept render" },
+  messhall: { from: "AI concept render" },
+  garden: { from: "AI concept render" },
   phuket: { from: "gallery-front.jpg — shown in full colour, it is the Phuket gym itself" },
 } as const;
 export type PhotoSlot = keyof typeof photoSlots;

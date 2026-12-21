@@ -136,7 +136,10 @@ const en = {
       { title: "Twin room", body: "Share with a training partner. Two single beds, air-con, private bathroom." },
       { title: "Private room", body: "Your own room for longer camps. Air-con, private bathroom, a desk and fast Wi-Fi." },
     ],
-    roomsNote: "Room photos coming as construction finishes.",
+    roomsNote: "Concept renders. Rooms are being built now; real photos follow when construction finishes.",
+    concept: "Concept render",
+    messHall: "Mess hall",
+    garden: "Garden",
     facilitiesTitle: "Around the camp",
     facilities: [
       "Two training sessions a day, Monday to Saturday",

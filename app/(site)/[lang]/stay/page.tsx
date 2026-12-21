@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Stay & Train" };
 export default async function Stay({ params }: PageProps) {
   const { lang, t } = await load(params);
   const s = t.stay;
-  const slots: PhotoSlot[] = ["bags", "rope", "corner"];
+  const slots: PhotoSlot[] = ["dorm", "twin", "private"];
   return (
     <>
       <PageHead kicker={s.kicker} title={s.title} sub={s.sub} slot="stay" />
@@ -22,7 +22,7 @@ export default async function Stay({ params }: PageProps) {
           <div className="cards three">
             {s.rooms.map((r, i) => (
               <div key={r.title} className="card">
-                <Photo slot={slots[i]} />
+                <Photo slot={slots[i]} color concept={s.concept} />
                 <h3>{r.title}</h3>
                 <p>{r.body}</p>
               </div>
@@ -30,6 +30,10 @@ export default async function Stay({ params }: PageProps) {
           </div>
           <p className="note-line">{s.roomsNote}</p>
         </div>
+      </section>
+      <section className="duo">
+        <Photo slot="messhall" color concept={s.concept} className="duo-img"><span className="duo-cap">{s.messHall}</span></Photo>
+        <Photo slot="garden" color concept={s.concept} className="duo-img"><span className="duo-cap">{s.garden}</span></Photo>
       </section>
       <section className="section">
         <div className="wrap split" style={{ alignItems: "start" }}>

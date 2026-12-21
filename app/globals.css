@@ -295,3 +295,15 @@ html[lang="th"] .footer-big { font-family: "Kanit", sans-serif; font-weight: 700
 .prices .hl .name::after { display: none; }
 .launch-tag { display: inline-block; margin-left: 10px; padding: 3px 8px; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--white); background: var(--grad); vertical-align: middle; }
 html[lang="th"] .launch-tag { letter-spacing: 0; font-size: 0.8rem; }
+
+/* Colour concept renders (rooms) */
+.photo.in-color > img.ph-img { filter: none; }
+.photo.in-color::after { display: none; }
+.concept-tag { position: absolute; z-index: 2; left: 12px; bottom: 12px; padding: 4px 9px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); background: rgba(11,10,10,0.7); }
+html[lang="th"] .concept-tag { letter-spacing: 0; font-size: 0.78rem; }
+.card .photo { aspect-ratio: 16 / 10; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; }
+.duo-img { min-height: clamp(280px, 42vw, 560px); }
+.duo-cap { position: absolute; z-index: 2; left: 28px; top: 24px; font-family: "Anton", sans-serif; font-size: clamp(1.8rem, 3.4vw, 3rem); text-transform: uppercase; color: var(--white); text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
+html[lang="th"] .duo-cap { font-family: "Kanit", sans-serif; font-weight: 700; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
