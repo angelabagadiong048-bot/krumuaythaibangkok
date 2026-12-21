@@ -48,13 +48,14 @@ Mourning mode: set `NEXT_PUBLIC_MOURNING=1` in Vercel and redeploy.
 4. **Resend**: add the domain, add the DNS records it shows, create an API key.
 5. **Vercel**: import the GitHub repo, add every variable from `.env.example`, deploy.
    Add the domain krumuaythaibangkok.com under Settings → Domains.
-6. Test: Stripe test keys first, book a founding spot with card `4242 4242 4242 4242`,
+6. Test: Stripe test keys first, book any package with card `4242 4242 4242 4242`,
    check the booking appears in `/admin` and the emails arrive. Then switch to live keys.
 
-## Launch day
+## Launch rates
 
-Set `NEXT_PUBLIC_BOOKING_LIVE=1` and redeploy. All classes and Stay & Train packages become
-bookable; founding offers disappear from the Book page.
+Give any product a `launchPrice` in `lib/products.ts`. The site then shows the regular price
+struck through next to the launch rate, and checkout charges the launch rate.
+Remove `launchPrice` to end the promotion.
 
 ## Staff admin — `/admin`
 

@@ -9,8 +9,6 @@ export const site = {
   phuket: "https://krumuaythaiphuket.com",
   maps: "https://maps.app.goo.gl/mcEJ9NjuZYz1yAzX9",
   mapsEmbed: "https://www.google.com/maps?q=13.768477,100.625607&z=15&output=embed",
-  // false = pre-launch: only founding offers and the waitlist are bookable.
-  bookingLive: process.env.NEXT_PUBLIC_BOOKING_LIVE === "1",
 };
 
 export const waLink = (text: string) =>

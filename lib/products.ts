@@ -7,9 +7,10 @@ type L = Record<Lang, string>;
 
 export type Product = {
   id: string;
-  group: "train" | "stay" | "fight" | "founding";
+  group: "train" | "stay" | "fight";
   name: L;
-  price: number; // THB
+  price: number; // regular price, THB
+  launchPrice?: number; // intro/launch rate: shown with the regular price struck through
   unit: L; // what the price buys, e.g. "per class"
   note?: L;
   // Online payment rules (see brief): full payment up to 15,000 THB,
@@ -17,8 +18,6 @@ export type Product = {
   allowDeposit?: boolean;
   // Fight Week Base needs staff approval of a fight card before payment.
   needsApproval?: boolean;
-  // Bookable before the gym opens (founding offers only).
-  prelaunch?: boolean;
   highlight?: boolean;
 };
 
@@ -56,7 +55,7 @@ export const products: Product[] = [
   { id: "dorm-week", group: "stay", price: 5500,
     name: { en: "Fighter Dorm, 1 week", th: "หอนักมวย 1 สัปดาห์" },
     unit: { en: "7 nights + training", th: "7 คืน + ฝึกซ้อม" } },
-  { id: "dorm-month", group: "stay", price: 12000, allowDeposit: false,
+  { id: "dorm-month", group: "stay", price: 12000, launchPrice: 10000, highlight: true,
     name: { en: "Fighter Dorm, 1 month", th: "หอนักมวย 1 เดือน" },
     unit: { en: "30 nights + training", th: "30 คืน + ฝึกซ้อม" } },
   { id: "twin-week", group: "stay", price: 6500,
@@ -90,15 +89,6 @@ export const products: Product[] = [
     name: { en: "Thai Team Rate", th: "เรตทีมนักมวยไทย" },
     unit: { en: "per bed per night, training included", th: "ต่อเตียงต่อคืน รวมฝึกซ้อม" } },
 
-  // ---- Founding offers (bookable before opening) ----
-  { id: "founding-dorm-month", group: "founding", price: 2000, prelaunch: true, highlight: true,
-    name: { en: "Founding Fighter Dorm month — reserve", th: "จองเรตผู้ก่อตั้ง หอนักมวย 1 เดือน" },
-    unit: { en: "deposit, credited to your ฿10,000 month", th: "มัดจำ หักจากค่าแพ็กเกจ ฿10,000" },
-    note: { en: "First 20 bookings only. Fully refunded if we open later than your dates.", th: "เฉพาะ 20 ท่านแรก คืนเงินเต็มจำนวนหากยิมเปิดไม่ทันวันที่ของคุณ" } },
-  { id: "founding-first-fight", group: "founding", price: 3000, prelaunch: true,
-    name: { en: "Founding First Fight — reserve", th: "จองไฟต์แรกในไทย (ผู้ก่อตั้ง)" },
-    unit: { en: "deposit, credited to your package", th: "มัดจำ หักจากค่าแพ็กเกจ" },
-    note: { en: "Locks in launch pricing. Fully refunded if we open later than your dates.", th: "ล็อกราคาเปิดตัว คืนเงินเต็มจำนวนหากยิมเปิดไม่ทัน" } },
 ];
 
 export const byId = (id: string) => products.find((p) => p.id === id);
@@ -107,9 +97,13 @@ export const byGroup = (g: Product["group"]) => products.filter((p) => p.group =
 export const baht = (n: number) => "฿" + n.toLocaleString("en-US");
 
 // Online checkout amount for a product, in THB.
+// What the guest actually pays today (launch rate if there is one).
+export const salePrice = (p: Product) => p.launchPrice ?? p.price;
+
 export function chargeAmount(p: Product, payDeposit: boolean) {
-  if (payDeposit && p.allowDeposit && p.price > DEPOSIT_THRESHOLD) {
-    return Math.round(p.price * DEPOSIT_RATE);
+  const price = salePrice(p);
+  if (payDeposit && p.allowDeposit && price > DEPOSIT_THRESHOLD) {
+    return Math.round(price * DEPOSIT_RATE);
   }
-  return p.price;
+  return price;
 }

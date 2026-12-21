@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import Photo from "@/components/Photo";
+import Price from "@/components/Price";
 import FightCardForm from "@/components/FightCardForm";
 import CheckoutButton from "@/components/CheckoutButton";
-import { byId, baht } from "@/lib/products";
+import { byId } from "@/lib/products";
 import { href } from "@/lib/i18n";
 import { load, type PageProps } from "@/lib/page";
-import { site } from "@/lib/site";
 import type { PhotoSlot } from "@/lib/photos";
 
 export const metadata: Metadata = { title: "Fight in Thailand" };
@@ -33,16 +33,14 @@ export default async function Fight({ params }: PageProps) {
                 return (
                   <div key={id}>
                     <div className="small" style={{ opacity: 0.7 }}>{prod.name[lang].split("—")[1]?.trim() || prod.unit[lang]}</div>
-                    <div className="offer-price" style={{ fontSize: "3.6rem" }}>{baht(prod.price)}</div>
+                    <div className="offer-price" style={{ fontSize: "3.6rem" }}><Price p={prod} /></div>
                     {prod.note && <div className="small" style={{ opacity: 0.7 }}>{prod.note[lang]}</div>}
                   </div>
                 );
               })}
             </div>
             <div className="btns mt-2">
-              {p.id === "first-fight" && (site.bookingLive
-                ? <CheckoutButton productId="first-fight-dorm" lang={lang} label={f.ctaFirst} className="btn btn-light" />
-                : <CheckoutButton productId="founding-first-fight" lang={lang} label={`${f.ctaFirst} · ฿3,000`} className="btn btn-light" />)}
+              {p.id === "first-fight" && <CheckoutButton productId="first-fight-dorm" lang={lang} label={f.ctaFirst} className="btn btn-light" />}
               {p.id === "fight-week" && <a className="btn btn-dark" href="#fight-card">{f.ctaFightCard}</a>}
               {p.id === "get-a-fight" && <Link className="btn btn-light" href={href(lang, "/stay")}>{t.nav.stay} →</Link>}
             </div>
