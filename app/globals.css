@@ -130,7 +130,7 @@ html[lang="th"] .menu-panel a.main { letter-spacing: 0; text-transform: none; fo
 
 /* Hero */
 .hero { min-height: calc(100vh - 78px); display: flex; align-items: center; padding: 60px 0 110px; }
-.hero > img.ph-img { object-position: 60% 30%; }
+.hero > img.ph-img { object-position: 50% 62%; }
 .hero .wash { position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(11,10,10,0.92) 0%, rgba(11,10,10,0.55) 38%, transparent 60%),
               linear-gradient(90deg, transparent 55%, rgba(179, 32, 46, 0.55) 80%, rgba(226, 189, 60, 0.5) 100%); mix-blend-mode: normal; }
