@@ -307,3 +307,15 @@ html[lang="th"] .concept-tag { letter-spacing: 0; font-size: 0.78rem; }
 .duo-cap { position: absolute; z-index: 2; left: 28px; top: 24px; font-family: "Anton", sans-serif; font-size: clamp(1.8rem, 3.4vw, 3rem); text-transform: uppercase; color: var(--white); text-shadow: 0 2px 20px rgba(0,0,0,0.5); }
 html[lang="th"] .duo-cap { font-family: "Kanit", sans-serif; font-weight: 700; }
 @media (max-width: 760px) { .duo { grid-template-columns: 1fr; } }
+
+/* Colour hero: the image is already graded and dark on the left, so only a soft left fade for text */
+.hero-color > img.ph-img { object-position: 72% 40%; }
+.hero-color .wash { background: linear-gradient(90deg, rgba(11,10,10,0.85) 0%, rgba(11,10,10,0.55) 30%, rgba(11,10,10,0.1) 55%, transparent 70%); }
+@media (max-width: 760px) { .hero-color > img.ph-img { object-position: 78% 30%; } .hero-color .wash { background: linear-gradient(180deg, rgba(11,10,10,0.35), rgba(11,10,10,0.85)); } }
+@media (min-width: 761px) {
+  .hero-color { background: #0b0a0a; }
+  .hero-color > img.ph-img { left: auto; right: 0; width: 74%; object-position: 70% 40%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+  .hero-color .wash { background: linear-gradient(90deg, rgba(11,10,10,0.6) 0%, transparent 45%); }
+  .hero-color .ph-crest { display: none; }
+}

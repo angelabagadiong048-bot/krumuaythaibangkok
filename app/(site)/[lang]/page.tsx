@@ -15,7 +15,7 @@ export default async function Home({ params }: PageProps) {
   const tileSlots: PhotoSlot[] = ["fight", "stay", "train"];
   return (
     <>
-      <Photo slot="hero" className="hero">
+      <Photo slot="hero" color className="hero hero-color">
         <div className="wash" />
         <div className="wrap">
           <span className="badge-line">{h.kicker}</span>
